@@ -1,0 +1,190 @@
+/* ============================================================
+   style.css — To-Do List Life Dashboard
+   All styles for the dashboard, including CSS custom properties
+   for theming, layout, and component-specific rules.
+   ============================================================ */
+
+/* ============================================================
+   SECTION 1: CSS Custom Properties (Theme Variables)
+   ============================================================ */
+
+/* --- Light Theme (default) --- */
+:root {
+  /* Background colors */
+  --color-bg: #f0f2f5;
+  --color-surface: #ffffff;
+
+  /* Text colors */
+  --color-text-primary: #1a1a2e;
+  --color-text-secondary: #4a4a6a;
+
+  /* Accent colors */
+  --color-accent: #4f46e5;
+  --color-accent-hover: #4338ca;
+
+  /* Border colors */
+  --color-border: #d1d5db;
+
+  /* Status / feedback colors */
+  --color-error: #dc2626;
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.10);
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+
+  /* Border radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Typography */
+  --font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-size-base: 1rem;
+  --font-size-sm: 0.875rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+  --font-size-3xl: 3rem;
+
+  /* Transition */
+  --transition-theme: background-color 0.3s ease, color 0.3s ease;
+  --transition-fast: 0.15s ease;
+}
+
+/* --- Dark Theme overrides --- */
+[data-theme="dark"] {
+  /* Background colors */
+  --color-bg: #0f0f1a;
+  --color-surface: #1e1e2e;
+
+  /* Text colors */
+  --color-text-primary: #e2e8f0;
+  --color-text-secondary: #94a3b8;
+
+  /* Accent colors */
+  --color-accent: #818cf8;
+  --color-accent-hover: #a5b4fc;
+
+  /* Border colors */
+  --color-border: #2d2d44;
+
+  /* Status / feedback colors */
+  --color-error: #f87171;
+  --color-success: #4ade80;
+  --color-warning: #fbbf24;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.30);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.40);
+}
+
+/* ============================================================
+   SECTION 2: Base / Reset
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  /* Smooth theme switching — Requirement 5.3 */
+  transition: var(--transition-theme);
+}
+
+/* ============================================================
+   SECTION 3: Base Layout — Requirement 7.5, 7.6
+   ============================================================ */
+
+/* --- Page shell: centered column --- */
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* --- Site header --- */
+.site-header {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-xl);
+}
+
+/* --- Main dashboard grid --- */
+/*
+   Two-column, two-row grid:
+     Row 1: greeting-section | timer-section
+     Row 2: tasks-section    | links-section
+*/
+.dashboard-main {
+  width: 100%;
+  max-width: 1200px;
+  padding: var(--space-xl);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: var(--space-xl);
+}
+
+/* Explicit grid placement */
+#greeting-section { grid-column: 1; grid-row: 1; }
+#timer-section    { grid-column: 2; grid-row: 1; }
+#tasks-section    { grid-column: 1; grid-row: 2; }
+#links-section    { grid-column: 2; grid-row: 2; }
+
+/* --- Site footer --- */
+.site-footer {
+  width: 100%;
+  max-width: 1200px;
+  padding: var(--space-md) var(--space-xl);
+  text-align: center;
+}
+
+/* ============================================================
+   SECTION 4: Responsive Breakpoints — Requirement 7.6
+   ============================================================ */
+
+/* Stack layout vertically on screens ≤ 768px */
+@media (max-width: 768px) {
+  .dashboard-main {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    padding: var(--space-md);
+    gap: var(--space-lg);
+  }
+
+  /* Reset explicit placement so sections flow in source order */
+  #greeting-section,
+  #timer-section,
+  #tasks-section,
+  #links-section {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .site-header,
+  .site-footer {
+    padding: var(--space-md);
+  }
+}
